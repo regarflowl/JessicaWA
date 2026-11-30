@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default Preset: Sculptural Terracotta Studio (keeps style name for preset compatibility) -->
+    <style name="ThemeOverlay.MaterialGreen" parent="ThemeOverlay.Material3">
+        <item name="colorPrimary">#C94726</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#FBEAE5</item>
+        <item name="colorOnPrimaryContainer">#141416</item>
+        <item name="colorSecondary">#141416</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E8E8E5</item>
+        <item name="colorOnSecondaryContainer">#141416</item>
+        <item name="colorTertiary">#4E8A6B</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#E6F2EC</item>
+        <item name="colorOnTertiaryContainer">#141416</item>
+        <item name="colorAccent">#E25835</item>
+        <item name="android:colorAccent">#E25835</item>
+    </style>
+
+    <style name="ThemeOverlay.MaterialBlue" parent="ThemeOverlay.Material3">
+        <item name="colorPrimary">#343A9E</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#EBECFA</item>
+        <item name="colorOnPrimaryContainer">#141416</item>
+        <item name="colorSecondary">#141416</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E8E8E5</item>
+        <item name="colorOnSecondaryContainer">#141416</item>
+        <item name="colorTertiary">#4E8A6B</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#E6F2EC</item>
+        <item name="colorOnTertiaryContainer">#141416</item>
+        <item name="colorAccent">#3F46B5</item>
+        <item name="android:colorAccent">#3F46B5</item>
+    </style>
+
+    <style name="ThemeOverlay.MaterialCyan" parent="ThemeOverlay.Material3">
+        <item name="colorPrimary">#00687A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#E3F3F6</item>
+        <item name="colorOnPrimaryContainer">#141416</item>
+        <item name="colorSecondary">#141416</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E8E8E5</item>
+        <item name="colorOnSecondaryContainer">#141416</item>
+        <item name="colorTertiary">#4E8A6B</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#E6F2EC</item>
+        <item name="colorOnTertiaryContainer">#141416</item>
+        <item name="colorAccent">#00687A</item>
+        <item name="android:colorAccent">#00687A</item>
+    </style>
+
+    <style name="ThemeOverlay.MaterialPurple" parent="ThemeOverlay.Material3">
+        <item name="colorPrimary">#6A4FA3</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#F1ECFA</item>
+        <item name="colorOnPrimaryContainer">#141416</item>
+        <item name="colorSecondary">#141416</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E8E8E5</item>
+        <item name="colorOnSecondaryContainer">#141416</item>
+        <item name="colorTertiary">#4E8A6B</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#E6F2EC</item>
+        <item name="colorOnTertiaryContainer">#141416</item>
+        <item name="colorAccent">#6A4FA3</item>
+        <item name="android:colorAccent">#6A4FA3</item>
+    </style>
+
+    <style name="ThemeOverlay.MaterialOrange" parent="ThemeOverlay.Material3">
+        <item name="colorPrimary">#C94726</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#FBEAE5</item>
+        <item name="colorOnPrimaryContainer">#141416</item>
+        <item name="colorSecondary">#141416</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E8E8E5</item>
+        <item name="colorOnSecondaryContainer">#141416</item>
+        <item name="colorTertiary">#4E8A6B</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#E6F2EC</item>
+        <item name="colorOnTertiaryContainer">#141416</item>
+        <item name="colorAccent">#E25835</item>
+        <item name="android:colorAccent">#E25835</item>
+    </style>
+
+    <style name="ThemeOverlay.MaterialRed" parent="ThemeOverlay.Material3">
+        <item name="colorPrimary">#C03939</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#FCEAEA</item>
+        <item name="colorOnPrimaryContainer">#141416</item>
+        <item name="colorSecondary">#141416</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E8E8E5</item>
+        <item name="colorOnSecondaryContainer">#141416</item>
+        <item name="colorTertiary">#4E8A6B</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#E6F2EC</item>
+        <item name="colorOnTertiaryContainer">#141416</item>
+        <item name="colorAccent">#C03939</item>
+        <item name="android:colorAccent">#C03939</item>
+    </style>
+
+    <style name="ThemeOverlay.MaterialPink" parent="ThemeOverlay.Material3">
+        <item name="colorPrimary">#A83868</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#FAEBF1</item>
+        <item name="colorOnPrimaryContainer">#141416</item>
+        <item name="colorSecondary">#141416</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E8E8E5</item>
+        <item name="colorOnSecondaryContainer">#141416</item>
+        <item name="colorTertiary">#4E8A6B</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#E6F2EC</item>
+        <item name="colorOnTertiaryContainer">#141416</item>
+        <item name="colorAccent">#A83868</item>
+        <item name="android:colorAccent">#A83868</item>
+    </style>
+</resources>

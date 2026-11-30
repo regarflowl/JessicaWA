@@ -1,0 +1,47 @@
+<resources>
+    <dimen name="app_icon_size">48dp</dimen>
+    <dimen name="tab_layout_height">48dp</dimen>
+    <dimen name="home_primary_elevation">6dp</dimen>
+
+    <!-- Soft Sculptural Minimalism Geometry -->
+    <dimen name="radius_hero_card">28dp</dimen>
+    <dimen name="radius_card">24dp</dimen>
+    <dimen name="radius_preference_row">20dp</dimen>
+    <dimen name="radius_sheet_top">32dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+    <dimen name="circle_action_size">44dp</dimen>
+    <dimen name="screen_horizontal_padding">20dp</dimen>
+    <dimen name="section_spacing">20dp</dimen>
+    <dimen name="card_gutter">12dp</dimen>
+    <dimen name="card_internal_padding">18dp</dimen>
+
+    <!-- Legacy-compatible dimen tokens mapped to sculptural scale -->
+    <dimen name="card_radius_small">14dp</dimen>
+    <dimen name="card_radius_medium">20dp</dimen>
+    <dimen name="card_radius_large">24dp</dimen>
+    <dimen name="card_radius_xl">28dp</dimen>
+
+    <dimen name="card_elevation_low">1dp</dimen>
+    <dimen name="card_elevation_medium">2dp</dimen>
+    <dimen name="card_elevation_high">6dp</dimen>
+
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">16dp</dimen>
+    <dimen name="spacing_large">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="button_min_width">120dp</dimen>
+
+    <dimen name="icon_size_small">20dp</dimen>
+    <dimen name="icon_size_medium">24dp</dimen>
+    <dimen name="icon_size_large">40dp</dimen>
+
+    <dimen name="status_card_min_height">80dp</dimen>
+    <dimen name="status_icon_size">28dp</dimen>
+
+    <dimen name="nav_bar_height">74dp</dimen>
+    <dimen name="nav_icon_size">22dp</dimen>
+    <dimen name="floating_nav_bottom_clearance">104dp</dimen>
+</resources>

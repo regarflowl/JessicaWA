@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Soft Sculptural Minimalism — Dark Studio Palette -->
+    <color name="background_color">#111113</color>
+    <color name="primary_background">#111113</color>
+    <color name="surface_color">#1C1C1F</color>
+    <color name="surface_elevated">#1C1C1F</color>
+    <color name="surface_container">#1C1C1F</color>
+    <color name="surface_container_subtle">#26262A</color>
+    <color name="surface_container_pill">#242428</color>
+    <color name="surface_container_high">#26262A</color>
+    <color name="surface_frosted_glass">#4D26262A</color>
+    <color name="surface_frosted_stroke">#26FFFFFF</color>
+
+    <!-- Primary Accent (Warm Terracotta Dark) & High-Contrast Pill -->
+    <color name="primary_color">#F06A47</color>
+    <color name="primary_pressed">#E25835</color>
+    <color name="primary_accessible">#C94726</color>
+    <color name="primary_tint_soft">#33F06A47</color>
+    <color name="obsidian_ink">#F4F4F2</color>
+    <color name="obsidian_ink_soft">#E2E2DF</color>
+    <color name="on_obsidian">#141416</color>
+
+    <!-- Floating Pill Navigation -->
+    <color name="nav_indicator">#F06A47</color>
+    <color name="nav_background">#1C1C1F</color>
+    <color name="nav_stroke">#1AFFFFFF</color>
+    <color name="nav_icon_active">#141416</color>
+    <color name="nav_icon_inactive">#A1A1A6</color>
+
+    <color name="ripple_color">#24FFFFFF</color>
+    <color name="card_shadow">#00000000</color>
+    <color name="divider_subtle">#2C2C32</color>
+    <color name="switch_track_unchecked">#323238</color>
+
+    <!-- Text Hierarchy (WCAG AA >= 4.5:1) -->
+    <color name="text_primary">#F4F4F2</color>
+    <color name="text_secondary">#A1A1A6</color>
+    <color name="text_tertiary">#8E8E93</color>
+
+    <!-- Sculptural Hero Gradients (WCAG AA >= 4.5:1 with #FFFFFF) -->
+    <color name="gradient_start_primary">#232328</color>
+    <color name="gradient_end_primary">#18181C</color>
+    <color name="gradient_start_success">#C94726</color>
+    <color name="gradient_end_success">#9E3216</color>
+    <color name="gradient_start_error">#B83838</color>
+    <color name="gradient_end_error">#8F2626</color>
+    <color name="gradient_start_warning">#A8581C</color>
+    <color name="gradient_end_warning">#82400E</color>
+    <color name="gradient_start_update">#343A9E</color>
+    <color name="gradient_end_update">#242975</color>
+
+    <color name="status_active">#6BB08C</color>
+    <color name="status_active_tint">#224E8A6B</color>
+    <color name="status_warning">#FFB97A</color>
+    <color name="status_warning_tint">#2E8F4812</color>
+
+    <color name="whatsapp_green">#6BB08C</color>
+    <color name="whatsapp_dark_green">#F06A47</color>
+    <color name="whatsapp_teal">#F4F4F2</color>
+
+    <!-- Diagnostic Logs -->
+    <color name="log_info">#F4F4F2</color>
+    <color name="log_success">#7BD4A4</color>
+    <color name="log_warning">#FFB97A</color>
+    <color name="log_error">#FF8A80</color>
+</resources>
