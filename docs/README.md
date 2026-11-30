@@ -1,7 +1,3 @@
-<p align="center">
-<img src="app/src/main/res/drawable-nodpi/jessicawa_logo.png" alt="JessicaWA Logo" width="128" />
-</p>
-
 <h1 align="center">JessicaWA</h1>
 
 <p align="center">
