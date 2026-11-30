@@ -1,193 +1,84 @@
-| **English** | [Português(Brasil)](README.pt-BR.md)
+<p align="center">
+<img src="app/src/main/res/drawable-nodpi/jessicawa_logo.png" alt="JessicaWA Logo" width="128" />
+</p>
 
-# WaEnhancer
-<div align="center">
-  <p><strong>WaEnhancer is an Xposed module that enhances your WhatsApp experience.</strong></p>
-  <p><strong>Warning:</strong> This module is intended for educational purposes only, you may have problems with your WhatsApp account, risk of banning! Use it at your own risk.</p>
-  <p>Please note that this project is currently in development, so bugs and crashes may occur. If you encounter any issues report them in our group or create an <a href="https://github.com/Waenhancer-Dev/WaEnhancer/issues">issue</a> here.</p>
-</div>
+<h1 align="center">JessicaWA</h1>
 
----
+<p align="center">
+Modul Xposed/LSPosed untuk meningkatkan privasi, media, dan tampilan WhatsApp serta WhatsApp Business, berbasis WaEnhancer v1.6.7 (GPL-3.0) dengan antarmuka <strong>Soft Sculptural Minimalism</strong>.
+</p>
 
-## Legal Disclaimer & Project Scope
+## Ringkasan
 
-To avoid any misunderstanding regarding the nature, goals, and scope of this project, we explicitly state that:
+**JessicaWA** mempertahankan seluruh mekanisme inti WaEnhancer (YukiHookAPI + LibXposed API 101, DexKit unobfuscator, `CorePatch`, `BridgeService` AIDL, `RemotePrefs`, dan konverter audio Opus native) sambil hadir dengan identitas independen, antarmuka bersih berstandar kontras WCAG AA, serta navigasi ringan untuk layar 60/120Hz.
 
-*   **Zero Proprietary Code:** This repository **DOES NOT** contain, host, or distribute any source code belonging to WhatsApp Inc., Meta Platforms, Inc., or any of their affiliates.
-*   **No APK Distribution:** We **DO NOT** distribute, host, or provide links to modified WhatsApp binary files (APKs). The APKs generated in the GitHub Actions tab are strictly the Xposed module itself, not a messaging application.
-*   **No Piracy or Bypasses:** WaEnhancer **DOES NOT** bypass premium accounts or subscriptions, does not unlock paid features illegally, and does not facilitate any form of piracy.
-*   **Security and Integrity:** This project **DOES NOT** provide tools to break, bypass, or weaken the encryption, security, or server infrastructure of WhatsApp.
-*   **User Responsibility:** This is an educational research project. The use of this tool is entirely at the end user's own risk. We are not responsible for any account bans or violations of third-party Terms of Service that the user may commit when using modifications on their own device.
+## Varian & Identitas Paket
 
-All modifications are made dynamically in the memory of the user's own device through the Xposed framework, without tampering with the original application package.
+| Varian | Nama Aplikasi | Package ID (`applicationId`) | Target Aplikasi |
+| :--- | :--- | :--- | :--- |
+| **Standard** | JessicaWA | `org.jessicawa` | WhatsApp (`com.whatsapp`) |
+| **Business** | JessicaWA Business | `org.jessicawa.w4b` | WhatsApp Business (`com.whatsapp.w4b`) |
 
----
+## Fitur Utama
 
-## Main Features
-<details closed>
-  <summary>Privacy</summary>
+- **Privasi Lanjutan**: Sembunyikan status online, centang biru, status mengetik/merekam, anti hapus pesan & status, mode *View Once* tanpa batas, dan kontrol privasi per kontak.
+- **Media & Perekaman Panggilan**: Unduh status dan media *View Once*, kirim media beresolusi penuh, serta perekaman panggilan otomatis ke format Opus (`Music/JessicaWA/Recordings`) lengkap dengan pemutar audio bawaan.
+- **Kustomisasi & Tema**: Dukungan tema kustom CSS (`Download/JessicaWA/themes`), pengaturan warna aksen/Monet, serta antarmuka **Soft Sculptural Minimalism** (Mode Terang default dan Mode Gelap penuh).
+- **Diagnostik Sistem**: Pemeriksaan otomatis Hide My Applist (HMA) dan Magisk/KernelSU DenyList langsung dari halaman Home.
+- **Cadangan Konfigurasi**: Ekspor, impor, dan reset seluruh preferensi dengan cepat.
 
-- `Hide Forwarded Tag`
-- `Remove Forward Limit`
-- `Disable Pinned Chats Limit`
-- `Freeze Last Seen`
-- `Hide Status View`
-- `Hide Blue Ticks`
-- `Hide View Once and Audio Seen`
-- `Hide Delivered`
-- `Hide Typing`
-- `Hide Recording Audio`
-- `Disable View Once`
-- `Send Blue Ticks upon Reply`
-- `Delete for everyone on all messages`
-- `Show Edited Message History`
-- `Remove See More Button`
-- `Anti Revoke Status`
-- `Anti Revoke Message`
-- `Anti Disappearing Messages`
-- `Custom Privacy per Contact`
-- `Ghost Mode`
-- `Always Online`
-- `Call Recording`
-- `Call Privacy & Blocking`
-- `Call Information`
-- `Call Contact Whitelist/Blocklist`
-- `Global Search`
-- `Recover Deleted Messages`
-</details>
+## Persyaratan
 
-<details closed>
-  <summary>Home Screen</summary>
+- Android 9.0 (API 28) atau lebih baru
+- Perangkat ter-root (Magisk, KernelSU / KernelSU-Next, atau APatch)
+- **LSPosed** dengan dukungan LibXposed API 101+
+- WhatsApp atau WhatsApp Business versi yang didukung (daftar versi dapat dilihat di halaman Home aplikasi)
 
-- `Show Name`
-- `Show Bio`
-- `Show DND Button`
-- `Separate Groups`
-- `Hide Archived Chats`
-- `Show Online Dot in Conversation List`
-- `Remove Channel Recommendations`
-- `Hide Tabs on Home`
-- `Enable IGStatus on Home Screen`
-- `Filter Chats`
-- `Wallpaper in Home Screen`
-- `Show Chat Broadcast Icon`
-- `List Animations`
-- `Disable Channels`
-</details>  
+## Cara Instalasi
 
-<details closed>
-  <summary>General</summary>
+1. Unduh APK terbaru dari halaman [Releases](https://www.google.com/search?q=https://github.com/regarflowl/JessicaWA/releases):
+   - `JessicaWA-1.6.7-release.apk` untuk WhatsApp
+   - `JessicaWA-Business-1.6.7-release.apk` untuk WhatsApp Business
+2. Pasang APK di perangkat Anda.
+3. Buka **LSPosed Manager**, aktifkan modul **JessicaWA**, lalu centang scope:
+   - **WhatsApp** (`com.whatsapp`) atau **WhatsApp Business** (`com.whatsapp.w4b`)
+   - **System Framework** (`android`)
+4. Paksa berhenti (*Force Stop*) lalu buka ulang WhatsApp.
+5. Buka aplikasi **JessicaWA** untuk memastikan status modul aktif dan mulai mengatur fitur yang diinginkan.
 
-- `Time in 12-Hour Format`
-- `Seconds on Timestamp`
-- `Buttons Stroke`
-- `Menu Icons`
-- `Outlined Icons`
-- `New Settings Style`
-- `Theme Mode Selection`
-- `Lite Mode`
-- `Force English`
-- `Bootloader Spoofer`
-- `Tasker Automation`
-- `Show Toast on Contact Online`
-- `Toast on Message Delete`
-- `Toast on Viewed Message`
-- `Google Translate Integration`
-- `Double Click to React`
-- `Custom Reaction Emoji`
-- `Disable Auto Status`
-- `Enable Copy Status`
-- `Toast on Viewed Status`
-</details>
+## Direktori Penyimpanan
 
-<details closed>
-  <summary>Media</summary>
+| Fungsi | Path di Penyimpanan Internal |
+| :--- | :--- |
+| Folder Utama & Ekspor | `Download/JessicaWA` |
+| Tema Kustom | `Download/JessicaWA/themes` |
+| Rekaman Panggilan | `Music/JessicaWA/Recordings` |
 
-- `Download Status`
-- `Download View Once`
-- `HD Quality Videos`
-- `HD Quality Images`
-- `Send videos in 60FPS`
-- `Send videos in original resolution`
-- `Increased Video Size Limit`
-- `Disable Audio Sensor (Proximity)`
-- `Audio Transcription`
-- `Voice Note Speed Control`
-- `Send Audio as Voice/Audio Note`
-- `Enable Media Preview`
-- `Custom Download Location`
-- `Force Restore Cloud Backup`
+## Build dari Source Code
 
-</details>
+Persyaratan build: **JDK 21**, **Android SDK (API 37)**, **NDK 28.2.13676358**, dan **CMake 3.22.1**.
 
-<details closed>
-  <summary>Customization</summary>
+```bash
+git clone https://github.com/regarflowl/JessicaWA.git
+cd JessicaWA
 
-- `Colors Customization`
-   - `Primary Color`
-   - `Secondary Color`
-   - `Background Color`
-- `Bubble Colors Customization`
-   - `Left Bubble Color`
-   - `Right Bubble Color`
-- `Wallpaper & Transparency Settings`
-- `Hide Tabs`
-- `Custom Filters and Theme`
-- `Custom CSS Themes`
-- `Custom DPI`
-- `Theme Manager`
-- `Animation Emojis`
-- `New Context Menu UI`
-- `Show Admin Group Icon`
-- `Menu with Icons`
-- `Status Style Customization`
-- `Old Statuses UI`
-- `Custom Colors for Text Status`
-</details>
+# Build Debug
+./gradlew assembleWhatsappDebug assembleBusinessDebug
 
-<details closed>
-  <summary>Others</summary>
+# Build Release
+./gradlew assembleWhatsappRelease assembleBusinessRelease
+```
 
-- `Selection of Call Type`
-- `Confirmation to Send Sticker`
-- `Disable Default Emojis`
-- `Stamp Copied Messages`
-</details>
+APK hasil kompilasi akan tersedia di:
+- `app/build/outputs/apk/whatsapp/release/`
+- `app/build/outputs/apk/business/release/`
 
-## Installation
-1. Ensure that your device is rooted.
-2. Install one of these Xposed frameworks on your device:
-   * [Vector](https://github.com/JingMatrix/Vector/releases) (open source)
-   * [LSPosed IT](https://lsposed.org/) (closed source)
-3. Download the WaEnhancer from the [Actions](https://github.com/Waenhancer-Dev/WaEnhancer/actions) section.
-4. Install the WaEnhancer APK.
-5. Enable the WaEnhancer module in the Vector or LSPosed manager.
+## Kredit & Atribusi
 
-## Support
-If you encounter any issues or have questions about WaEnhancer, please [Visit Telegram](https://t.me/waenhancer).
+**JessicaWA** merupakan fork dan redesain UI/UX dari proyek open-source [WaEnhancer](https://github.com/Waenhancer-Dev/WaEnhancer) oleh **Dev4Mod** dan seluruh kontributornya. Pemeliharaan fork JessicaWA dikelola oleh [regarflowl](https://www.google.com/search?q=https://github.com/regarflowl).
 
-## License & Copyright Warning
-This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** - see the [LICENSE](LICENSE) file for details.
+## Lisensi
 
-**Important Notice for Forks and Derivative Works:**
-This is a strong copyleft open-source license. Any derivative works, forks, or software compiled together with this codebase (including via Git submodules) **must** also be open-source and distributed under the exact same GPL-3.0 license terms. Attempting to use this code to create proprietary, closed-source, or commercialized modifications without releasing the full source code is a direct violation of copyright and the GPL-3.0 terms.
+Proyek ini didistribusikan di bawah lisensi **GNU General Public License v3.0 (GPL-3.0)**. Lihat file [LICENSE](https://www.google.com/search?q=LICENSE) untuk detail lengkap.
 
-## Thanks
-
-* Bootloader Spoofer (Thanks to [chiteroman](https://github.com/chiteroman))
-* LSPosed Framework Core Patch (thanks to the [LSPosed](https://github.com/LSPosed) team)
-* Bridge Client and Server (Thanks to [rhunk](https://github.com/rhunk/))
-
----
-
-**Note**: Please use WaEnhancer responsibly and in compliance with the terms and conditions of the apps you are modifying. Misuse of this tool may lead to legal consequences.
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=Waenhancer-Dev%2FWaEnhancer&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Waenhancer-Dev/WaEnhancer&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Waenhancer-Dev/WaEnhancer&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=Waenhancer-Dev/WaEnhancer&type=date&legend=top-left" />
- </picture>
-</a>
+> **Catatan**: Gunakan JessicaWA secara bijak dan sesuai dengan ketentuan layanan aplikasi yang Anda gunakan.
