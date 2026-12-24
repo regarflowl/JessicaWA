@@ -101,6 +101,11 @@
             android:parentActivityName=".activities.MainActivity" />
 
         <activity
+            android:name=".jessicawa.automation.AutomationActivity"
+            android:theme="@style/AppTheme"
+            android:parentActivityName=".activities.MainActivity" />
+
+        <activity
             android:name=".activities.ForceStartActivity"
             android:excludeFromRecents="true"
             android:exported="true"
@@ -132,6 +137,10 @@
 
         <receiver
             android:name=".jessicawa.profiles.PrivacyScheduleReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".jessicawa.automation.ScheduledMessageReceiver"
             android:exported="false" />
 
         <provider

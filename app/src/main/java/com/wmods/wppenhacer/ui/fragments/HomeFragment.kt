@@ -31,6 +31,7 @@ import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.adapter.LogLineAdapter
 import com.wmods.wppenhacer.databinding.DialogDiagnosticsLogBinding
 import com.wmods.wppenhacer.databinding.FragmentHomeBinding
+import com.wmods.wppenhacer.jessicawa.automation.AutomationActivity
 import com.wmods.wppenhacer.jessicawa.core.PresetConfigManager
 import com.wmods.wppenhacer.jessicawa.core.PresetSharingDialog
 import com.wmods.wppenhacer.jessicawa.diagnostics.HookHealthActivity
@@ -177,6 +178,11 @@ class HomeFragment : BaseFragment() {
         binding.hookHealthBtn.setOnClickListener { view ->
             animateClick(view)
             startActivity(Intent(requireContext(), HookHealthActivity::class.java))
+        }
+
+        binding.automationBtn.setOnClickListener { view ->
+            animateClick(view)
+            startActivity(Intent(requireContext(), AutomationActivity::class.java))
         }
 
         fun refreshActiveProfileLabel() {

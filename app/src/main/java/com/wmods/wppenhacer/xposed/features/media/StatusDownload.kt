@@ -10,6 +10,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
 import com.wmods.wppenhacer.R
+import com.wmods.wppenhacer.jessicawa.automation.SmartMediaOrganizer
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.components.StatusItemWpp
@@ -159,7 +160,7 @@ class StatusDownload(loader: ClassLoader, preferences: SharedPreferences) :
                 }
                 val userJid = statusItem.senderJid ?: return@execute
                 val fileType = file.name.substring(file.name.lastIndexOf(".") + 1)
-                val destination = getStatusDestination(file)
+                val destination = getStatusDestination(file, userJid)
                 val name = Utils.generateName(userJid, fileType)
                 var savedTo = destination
                 val error = Utils.copyFile(file, destination, name) { savedTo = it }
@@ -189,17 +190,20 @@ class StatusDownload(loader: ClassLoader, preferences: SharedPreferences) :
     }
 
     @Throws(Exception::class)
-    private fun getStatusDestination(f: File): String {
+    private fun getStatusDestination(f: File, userJid: com.wmods.wppenhacer.xposed.core.components.FMessageWpp.UserJid? = null): String {
         val fileName = f.name.lowercase()
         val mimeType = MimeTypeUtils.getMimeTypeFromExtension(fileName)
 
-        val folderPath = when {
+        val defaultFolder = when {
             mimeType.contains("video") -> "Status Videos"
             mimeType.contains("image") -> "Status Images"
             mimeType.contains("audio") -> "Status Sounds"
             else -> "Status Media"
         }
 
+        val organize = xprefs.getBoolean(SmartMediaOrganizer.PREF_SMART_MEDIA_ORGANIZER, false)
+        val contactName = if (organize && userJid != null) WppCore.getContactName(userJid) else null
+        val folderPath = SmartMediaOrganizer.resolveSubfolder(contactName, defaultFolder, organize)
         return Utils.getDestination(folderPath)
     }
 }

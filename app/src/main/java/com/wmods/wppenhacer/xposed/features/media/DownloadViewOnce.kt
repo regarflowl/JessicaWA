@@ -8,7 +8,9 @@ import android.widget.Toast
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.wmods.wppenhacer.R
+import com.wmods.wppenhacer.jessicawa.automation.SmartMediaOrganizer
 import com.wmods.wppenhacer.xposed.core.Feature
+import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.WppCore.viewOnceViewerActivityClass
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp.UserJid
@@ -103,7 +105,9 @@ class DownloadViewOnce(classLoader: ClassLoader, preferences: SharedPreferences)
     companion object {
 
         private fun downloadFile(userJid: UserJid?, file: File) {
-            val dest = Utils.getDestination("View Once")
+            val organize = Utils.xprefs?.getBoolean(SmartMediaOrganizer.PREF_SMART_MEDIA_ORGANIZER, false) ?: false
+            val contactName = if (organize && userJid != null) WppCore.getContactName(userJid) else null
+            val dest = Utils.getDestination(SmartMediaOrganizer.resolveSubfolder(contactName, "View Once", organize))
             val fileExtension =
                 file.absolutePath.substring(file.absolutePath.lastIndexOf(".") + 1)
             val name = Utils.generateName(userJid!!, fileExtension)

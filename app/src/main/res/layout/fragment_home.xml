@@ -849,6 +849,14 @@
                             android:layout_marginTop="10dp"
                             android:text="@string/jessicawa_hook_health_button" />
 
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/automationBtn"
+                            style="@style/ModernButton.Outlined"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/jessicawa_automation_btn" />
+
                     </LinearLayout>
 
                 </com.google.android.material.card.MaterialCardView>

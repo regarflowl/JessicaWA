@@ -63,4 +63,24 @@
     <string name="jessicawa_profile_schedule_window_hint">Start &amp; end time (HH:MM, 24h):</string>
     <string name="jessicawa_profile_schedule_saved">Privacy profile schedule updated.</string>
     <string name="jessicawa_tile_label">JessicaWA Profile</string>
+
+    <!-- JessicaWA Automation & Smart Media Organizer -->
+    <string name="jessicawa_automation_title">Automation &amp; Smart Media</string>
+    <string name="jessicawa_automation_btn">Automation &amp; Scheduler</string>
+    <string name="jessicawa_smart_media_title">Smart Media Organizer</string>
+    <string name="jessicawa_smart_media_desc">Save Status &amp; View Once media into Download/JessicaWA/&lt;ContactName&gt;/.</string>
+    <string name="jessicawa_scheduler_title">Message Scheduler</string>
+    <string name="jessicawa_scheduler_add">Schedule New Message</string>
+    <string name="jessicawa_scheduler_empty">No scheduled messages yet.</string>
+    <string name="jessicawa_scheduler_number_hint">Phone number with country code (e.g. 62812...)</string>
+    <string name="jessicawa_scheduler_message_hint">Message text</string>
+    <string name="jessicawa_scheduler_delay_hint">Send after (minutes)</string>
+    <string name="jessicawa_scheduler_invalid">Enter a valid phone number and message.</string>
+    <string name="jessicawa_scheduler_cancel_title">Cancel scheduled message?</string>
+    <string name="jessicawa_autoreply_title">Rule-Based Auto-Reply</string>
+    <string name="jessicawa_autoreply_add">Add Auto-Reply Rule</string>
+    <string name="jessicawa_autoreply_empty">No auto-reply rules configured.</string>
+    <string name="jessicawa_autoreply_pattern_hint">Keyword or regex pattern</string>
+    <string name="jessicawa_autoreply_reply_hint">Auto-reply message</string>
+    <string name="jessicawa_autoreply_delete_title">Delete auto-reply rule?</string>
 </resources>
