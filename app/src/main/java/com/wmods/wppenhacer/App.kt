@@ -17,6 +17,7 @@ import androidx.preference.PreferenceManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.highcapable.yukihookapi.hook.xposed.application.ModuleApplication
 import com.wmods.wppenhacer.activities.CrashReportActivity
+import com.wmods.wppenhacer.jessicawa.ai.AiBridgeHandler
 import com.wmods.wppenhacer.jessicawa.plugins.PluginBridgeHandler
 import com.wmods.wppenhacer.xposed.utils.Utils
 import rikka.material.app.LocaleDelegate.Companion.defaultLocale
@@ -35,6 +36,7 @@ class App : ModuleApplication() {
         super.onCreate()
         instance = this
         PluginBridgeHandler.registerAll()
+        AiBridgeHandler.registerAll()
         installCrashHandler()
         var sharedPreferences: SharedPreferences? = null
 

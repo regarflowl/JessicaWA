@@ -31,6 +31,7 @@ import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.adapter.LogLineAdapter
 import com.wmods.wppenhacer.databinding.DialogDiagnosticsLogBinding
 import com.wmods.wppenhacer.databinding.FragmentHomeBinding
+import com.wmods.wppenhacer.jessicawa.ai.AiSettingsActivity
 import com.wmods.wppenhacer.jessicawa.automation.AutomationActivity
 import com.wmods.wppenhacer.jessicawa.core.PresetConfigManager
 import com.wmods.wppenhacer.jessicawa.core.PresetSharingDialog
@@ -189,6 +190,11 @@ class HomeFragment : BaseFragment() {
         binding.pluginsBtn.setOnClickListener { view ->
             animateClick(view)
             startActivity(Intent(requireContext(), PluginManagerActivity::class.java))
+        }
+
+        binding.aiCompanionBtn.setOnClickListener { view ->
+            animateClick(view)
+            startActivity(Intent(requireContext(), AiSettingsActivity::class.java))
         }
 
         fun refreshActiveProfileLabel() {

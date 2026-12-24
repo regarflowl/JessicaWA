@@ -73,6 +73,7 @@ import com.wmods.wppenhacer.xposed.features.privacy.TypingPrivacy
 import com.wmods.wppenhacer.xposed.features.privacy.ViewOnce
 import com.wmods.wppenhacer.xposed.features.providers.ContextMenuActionProvider
 import com.wmods.wppenhacer.xposed.features.providers.MenuStatusProvider
+import com.wmods.wppenhacer.jessicawa.ai.JessicaWaAiFeature
 import com.wmods.wppenhacer.jessicawa.automation.JessicaWaAutomationFeature
 import com.wmods.wppenhacer.jessicawa.plugins.JessicaWaPluginFeature
 
@@ -153,6 +154,7 @@ internal object FeatureRegistry {
         CaptureDevice::class.java,
         ContextMenuActionProvider::class.java,
         JessicaWaAutomationFeature::class.java,
-        JessicaWaPluginFeature::class.java
+        JessicaWaPluginFeature::class.java,
+        JessicaWaAiFeature::class.java
     )
 }

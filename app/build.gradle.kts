@@ -209,6 +209,7 @@ dependencies {
     implementation(libs.markwon.core)
     implementation(libs.zxing.core)
     implementation(libs.rhino)
+    implementation(libs.androidx.security.crypto)
 }
 
 

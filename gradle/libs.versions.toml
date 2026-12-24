@@ -20,6 +20,7 @@ kotlin = "2.4.10"
 markwon = "4.6.2"
 zxingCore = "3.5.3"
 rhino = "1.7.15"
+securityCrypto = "1.1.0-alpha06"
 
 [libraries]
 androidx-documentfile = { module = "androidx.documentfile:documentfile", version.ref = "documentfile" }
@@ -60,6 +61,7 @@ material = { module = "com.google.android.material:material", version = "1.14.0"
 markwon-core = { module = "io.noties.markwon:core", version.ref = "markwon" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxingCore" }
 rhino = { module = "org.mozilla:rhino", version.ref = "rhino" }
+androidx-security-crypto = { module = "androidx.security:security-crypto", version.ref = "securityCrypto" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

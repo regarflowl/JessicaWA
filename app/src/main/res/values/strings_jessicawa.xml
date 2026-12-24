@@ -97,4 +97,18 @@
     <string name="jessicawa_plugin_store_fetch">Fetch Registry</string>
     <string name="jessicawa_plugin_store_empty">No plugins found in registry.</string>
     <string name="jessicawa_plugin_store_error">Failed to fetch registry: %1$s</string>
+
+    <!-- JessicaWA AI Companion (BYOK) -->
+    <string name="jessicawa_ai_title">AI Companion (BYOK)</string>
+    <string name="jessicawa_ai_btn">AI Companion (BYOK)</string>
+    <string name="jessicawa_ai_desc">Bring your own API key (Gemini, OpenAI-compatible, or local Ollama). Keys are encrypted locally and all requests run in Manager Bridge.</string>
+    <string name="jessicawa_ai_base_url_hint">API Base URL</string>
+    <string name="jessicawa_ai_model_hint">Model name (e.g. gemini-2.0-flash)</string>
+    <string name="jessicawa_ai_key_hint">API Key (encrypted at rest)</string>
+    <string name="jessicawa_ai_save">Save Encrypted Config</string>
+    <string name="jessicawa_ai_clear">Clear API Key</string>
+    <string name="jessicawa_ai_saved">AI Companion settings saved securely.</string>
+    <string name="jessicawa_ai_cleared">API key cleared and AI Companion disabled.</string>
+    <string name="jessicawa_ai_commands_title">In-Chat Slash Commands</string>
+    <string name="jessicawa_ai_commands_desc">• /sum [count] — Summarize recent messages in the active chat.\n• /rewrite &lt;tone&gt; &lt;text&gt; — Rewrite your draft (e.g. formal, casual, en) before sending.</string>
 </resources>

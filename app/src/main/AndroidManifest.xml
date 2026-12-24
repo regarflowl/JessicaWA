@@ -111,6 +111,11 @@
             android:parentActivityName=".activities.MainActivity" />
 
         <activity
+            android:name=".jessicawa.ai.AiSettingsActivity"
+            android:theme="@style/AppTheme"
+            android:parentActivityName=".activities.MainActivity" />
+
+        <activity
             android:name=".activities.ForceStartActivity"
             android:excludeFromRecents="true"
             android:exported="true"
