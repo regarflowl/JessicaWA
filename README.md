@@ -1,5 +1,7 @@
 # JessicaWA
 
+English | [Bahasa Indonesia](README_ID.md)
+
 An Xposed/LSPosed module for WhatsApp and WhatsApp Business. JessicaWA is a maintained fork of [WaEnhancer](https://github.com/Waenhancer-Dev/WaEnhancer) adding hook diagnostics, privacy profiles, local automation, a sandboxed JavaScript plugin engine, and an optional BYOK AI companion while preserving upstream hook compatibility.
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
