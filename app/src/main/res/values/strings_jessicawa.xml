@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- JessicaWA Risk Badges -->
+    <string name="jessicawa_risk_dialog_title">Risk Level: %1$s</string>
+
+    <!-- JessicaWA Scenario Filter Chips -->
+    <string name="jessicawa_filter_all">All</string>
+    <string name="jessicawa_filter_privacy">Privacy</string>
+    <string name="jessicawa_filter_appearance">Appearance</string>
+    <string name="jessicawa_filter_productivity">Productivity</string>
+    <string name="jessicawa_filter_diagnostics">Diagnostics</string>
+    <string name="jessicawa_filter_high_risk">High Risk</string>
+
+    <!-- JessicaWA Preset Config Sharing -->
+    <string name="jessicawa_preset_title">JessicaWA Preset Sharing</string>
+    <string name="jessicawa_preset_summary">Export or import a clean theme &amp; privacy bundle via JSON or QR code (sensitive keys are excluded).</string>
+    <string name="jessicawa_preset_export">Export Preset</string>
+    <string name="jessicawa_preset_import">Import Preset</string>
+    <string name="jessicawa_preset_name_hint">Preset name (e.g. Work Minimal)</string>
+    <string name="jessicawa_preset_default_name">JessicaWA Preset</string>
+    <string name="jessicawa_preset_include_privacy">Privacy settings</string>
+    <string name="jessicawa_preset_include_appearance">Appearance &amp; theme settings</string>
+    <string name="jessicawa_preset_save_json">Save JSON</string>
+    <string name="jessicawa_preset_show_qr">Show QR</string>
+    <string name="jessicawa_preset_copy_code">Copy Code</string>
+    <string name="jessicawa_preset_import_file">From JSON File</string>
+    <string name="jessicawa_preset_import_paste">Paste Code / JSON</string>
+    <string name="jessicawa_preset_paste_hint">Paste JWA1: preset code or JSON bundle</string>
+    <string name="jessicawa_preset_qr_title">Scan or Share Preset QR</string>
+    <string name="jessicawa_preset_qr_too_large">Preset is too large for a single QR code. Use Save JSON or Copy Code instead.</string>
+    <string name="jessicawa_preset_empty_selection">Select at least one section to export.</string>
+    <string name="jessicawa_preset_exported">Preset saved (%1$d settings).</string>
+    <string name="jessicawa_preset_copied">Preset code copied to clipboard (%1$d settings).</string>
+    <string name="jessicawa_preset_confirm_import_title">Apply Preset \"%1$s\"?</string>
+    <string name="jessicawa_preset_confirm_import_msg">Sections: %1$s\nSettings to apply: %2$d\n\nExisting values for these keys will be updated.</string>
+    <string name="jessicawa_preset_applied">Applied %1$d preset settings.</string>
+    <string name="jessicawa_preset_invalid">Invalid or unsupported JessicaWA preset format.</string>
+</resources>

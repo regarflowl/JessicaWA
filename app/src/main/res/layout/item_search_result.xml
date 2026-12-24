@@ -38,16 +38,27 @@
                 tools:text="Hide blue ticks" />
 
             <TextView
+                android:id="@+id/riskBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:fontFamily="sans-serif-medium"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:textSize="10sp"
+                tools:text="SAFE" />
+
+            <TextView
                 android:id="@+id/categoryBadge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="6dp"
                 android:background="@drawable/pill_badge_bg"
                 android:fontFamily="sans-serif-medium"
                 android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
+                android:paddingVertical="3dp"
                 android:textColor="@color/text_primary"
-                android:textSize="11sp"
+                android:textSize="10sp"
                 tools:text="Privacy" />
 
         </LinearLayout>

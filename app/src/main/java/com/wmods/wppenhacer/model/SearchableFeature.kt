@@ -1,5 +1,7 @@
 package com.wmods.wppenhacer.model
 
+import com.wmods.wppenhacer.jessicawa.core.FeatureRiskRegistry
+import com.wmods.wppenhacer.jessicawa.core.ScenarioMapper
 import java.util.Locale
 
 /** Data model representing a searchable feature in the WaEnhancer app. */
@@ -13,6 +15,9 @@ class SearchableFeature @JvmOverloads constructor(
     searchTags: List<String>? = null
 ) {
     val searchTags: List<String> = searchTags ?: mutableListOf()
+    val riskMeta: FeatureRiskRegistry.RiskMeta = FeatureRiskRegistry.resolve(key)
+    val riskTier: FeatureRiskRegistry.RiskTier = riskMeta.tier
+    val scenario: ScenarioMapper.Scenario = ScenarioMapper.resolve(key, category)
 
     enum class Category(val displayName: String) {
         GENERAL("General"),
@@ -44,6 +49,10 @@ class SearchableFeature @JvmOverloads constructor(
         if (title.lowercase(locale).contains(lowerQuery)) return true
         if (summary?.lowercase(locale)?.contains(lowerQuery) == true) return true
         if (searchTags.any { it.lowercase(locale).contains(lowerQuery) }) return true
+        if (riskTier.label.lowercase(locale).contains(lowerQuery)) return true
+        if (riskTier.searchTokens.any { it.contains(lowerQuery) }) return true
+        if (scenario.displayName.lowercase(locale).contains(lowerQuery)) return true
+        if (scenario.searchTokens.any { it.contains(lowerQuery) }) return true
         return category.displayName.lowercase(locale).contains(lowerQuery)
     }
 

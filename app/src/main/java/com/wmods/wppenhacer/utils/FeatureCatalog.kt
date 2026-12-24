@@ -1172,6 +1172,11 @@ object FeatureCatalog {
             catalog, context, "reboot_wpp", R.string.restart_whatsapp, null,
             category, fragment, null, "restart", "reboot", "whatsapp", "refresh"
         )
+        add(
+            catalog, context, "preset_config_sharing", R.string.jessicawa_preset_title,
+            R.string.jessicawa_preset_summary, category, fragment, null,
+            "preset", "share", "qr", "json", "export", "import", "theme", "privacy"
+        )
     }
 
     private fun add(

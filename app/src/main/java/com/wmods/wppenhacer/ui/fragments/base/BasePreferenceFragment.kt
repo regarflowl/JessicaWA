@@ -20,6 +20,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceManager
+import androidx.preference.PreferenceScreen
 import androidx.preference.SeekBarPreference
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -27,6 +28,7 @@ import com.jaredrummler.android.colorpicker.ColorPreferenceCompat
 import com.wmods.wppenhacer.App
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.R
+import com.wmods.wppenhacer.jessicawa.core.RiskBadgePreferenceAdapter
 import com.wmods.wppenhacer.preference.FloatSeekBarPreference
 import com.wmods.wppenhacer.xposed.utils.Utils
 import rikka.material.preference.MaterialSwitchPreference
@@ -68,6 +70,9 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
         monitorPreference()
         return super.onCreateView(inflater, container, savedInstanceState)!!
     }
+
+    override fun onCreateAdapter(preferenceScreen: PreferenceScreen): RecyclerView.Adapter<*> =
+        RiskBadgePreferenceAdapter(preferenceScreen)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

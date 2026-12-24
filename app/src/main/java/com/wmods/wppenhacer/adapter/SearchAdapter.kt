@@ -1,5 +1,6 @@
 package com.wmods.wppenhacer.adapter
 
+import android.graphics.drawable.GradientDrawable
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.BackgroundColorSpan
@@ -7,9 +8,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.toColorInt
 import androidx.recyclerview.widget.RecyclerView
 import com.wmods.wppenhacer.R
+import com.wmods.wppenhacer.jessicawa.core.FeatureRiskRegistry
+import com.wmods.wppenhacer.jessicawa.core.ScenarioMapper
 import com.wmods.wppenhacer.model.SearchableFeature
 import java.util.Locale
 
@@ -23,12 +27,12 @@ class SearchAdapter(private val listener: OnFeatureClickListener?) :
     fun setFeatures(newFeatures: List<SearchableFeature>) {
         items.clear()
         val groupedFeatures =
-            LinkedHashMap<SearchableFeature.Category, MutableList<SearchableFeature>>()
+            LinkedHashMap<ScenarioMapper.Scenario, MutableList<SearchableFeature>>()
         newFeatures.forEach { feature ->
-            groupedFeatures.getOrPut(feature.category) { mutableListOf() }.add(feature)
+            groupedFeatures.getOrPut(feature.scenario) { mutableListOf() }.add(feature)
         }
-        groupedFeatures.forEach { (category, features) ->
-            items.add(category.displayName)
+        groupedFeatures.forEach { (scenario, features) ->
+            items.add(scenario.displayName)
             items.addAll(features)
         }
         notifyDataSetChanged()
@@ -81,6 +85,7 @@ class SearchAdapter(private val listener: OnFeatureClickListener?) :
     private class SearchResultViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val titleTextView: TextView = itemView.findViewById(R.id.featureTitle)
         private val summaryTextView: TextView = itemView.findViewById(R.id.featureSummary)
+        private val riskBadge: TextView = itemView.findViewById(R.id.riskBadge)
         private val categoryBadge: TextView = itemView.findViewById(R.id.categoryBadge)
 
         fun bind(feature: SearchableFeature, query: String, listener: OnFeatureClickListener?) {
@@ -93,8 +98,16 @@ class SearchAdapter(private val listener: OnFeatureClickListener?) :
                 summaryTextView.visibility = View.GONE
             }
 
-            categoryBadge.text = feature.category.displayName.uppercase(Locale.ROOT)
-            categoryBadge.setBackgroundColor(getCategoryColor(feature.category))
+            FeatureRiskRegistry.applyBadge(riskBadge, feature.riskMeta, interactiveTooltip = true)
+
+            val context = itemView.context
+            categoryBadge.text = feature.scenario.displayName.uppercase(Locale.ROOT)
+            categoryBadge.setTextColor(ContextCompat.getColor(context, feature.scenario.textColorRes))
+            categoryBadge.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = context.resources.getDimension(R.dimen.radius_pill)
+                setColor(ContextCompat.getColor(context, feature.scenario.badgeBgRes))
+            }
             itemView.setOnClickListener { listener?.onFeatureClick(feature) }
         }
 

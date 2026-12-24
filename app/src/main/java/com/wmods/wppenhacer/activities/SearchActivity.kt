@@ -10,6 +10,8 @@ import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.activities.base.BaseActivity
 import com.wmods.wppenhacer.adapter.SearchAdapter
 import com.wmods.wppenhacer.databinding.ActivitySearchBinding
+import com.wmods.wppenhacer.jessicawa.core.FeatureRiskRegistry
+import com.wmods.wppenhacer.jessicawa.core.ScenarioMapper
 import com.wmods.wppenhacer.model.SearchableFeature
 import com.wmods.wppenhacer.utils.FeatureCatalog
 
@@ -17,6 +19,7 @@ import com.wmods.wppenhacer.utils.FeatureCatalog
 class SearchActivity : BaseActivity(), SearchAdapter.OnFeatureClickListener {
     private lateinit var binding: ActivitySearchBinding
     private lateinit var adapter: SearchAdapter
+    private var selectedFilterId: Int = R.id.chipAll
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,7 +36,8 @@ class SearchActivity : BaseActivity(), SearchAdapter.OnFeatureClickListener {
         binding.searchResults.layoutManager = LinearLayoutManager(this)
         binding.searchResults.adapter = adapter
         setupSearchInput()
-        loadAllFeatures()
+        setupScenarioFilters()
+        applyFilters(binding.searchInput.text?.toString().orEmpty())
         binding.searchInput.requestFocus()
     }
 
@@ -50,22 +54,37 @@ class SearchActivity : BaseActivity(), SearchAdapter.OnFeatureClickListener {
         })
     }
 
-    private fun loadAllFeatures() {
-        adapter.setFeatures(FeatureCatalog.getAllFeatures(this))
-        adapter.setSearchQuery("")
-        updateEmptyState(false, "")
+    private fun setupScenarioFilters() {
+        binding.scenarioFilterGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            selectedFilterId = checkedIds.firstOrNull() ?: R.id.chipAll
+            applyFilters(binding.searchInput.text?.toString().orEmpty())
+        }
     }
 
     private fun performSearch(query: String) {
-        if (query.trim().isEmpty()) {
-            loadAllFeatures()
-            return
+        applyFilters(query)
+    }
+
+    private fun applyFilters(query: String) {
+        val trimmed = query.trim()
+        val base = if (trimmed.isEmpty()) {
+            FeatureCatalog.getAllFeatures(this)
+        } else {
+            FeatureCatalog.search(this, trimmed)
         }
 
-        val results = FeatureCatalog.search(this, query)
-        adapter.setFeatures(results)
-        adapter.setSearchQuery(query)
-        if (results.isEmpty()) {
+        val filtered = when (selectedFilterId) {
+            R.id.chipPrivacy -> base.filter { it.scenario == ScenarioMapper.Scenario.PRIVACY }
+            R.id.chipAppearance -> base.filter { it.scenario == ScenarioMapper.Scenario.APPEARANCE }
+            R.id.chipProductivity -> base.filter { it.scenario == ScenarioMapper.Scenario.PRODUCTIVITY }
+            R.id.chipDiagnostics -> base.filter { it.scenario == ScenarioMapper.Scenario.DIAGNOSTICS }
+            R.id.chipHighRisk -> base.filter { it.riskTier == FeatureRiskRegistry.RiskTier.HIGH_RISK }
+            else -> base
+        }
+
+        adapter.setFeatures(filtered)
+        adapter.setSearchQuery(trimmed)
+        if (filtered.isEmpty()) {
             updateEmptyState(true, getString(R.string.search_no_results))
         } else {
             updateEmptyState(false, "")

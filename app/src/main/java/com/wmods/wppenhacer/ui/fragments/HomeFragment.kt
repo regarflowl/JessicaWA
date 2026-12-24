@@ -16,6 +16,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.fragment.app.FragmentActivity
@@ -30,6 +31,8 @@ import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.adapter.LogLineAdapter
 import com.wmods.wppenhacer.databinding.DialogDiagnosticsLogBinding
 import com.wmods.wppenhacer.databinding.FragmentHomeBinding
+import com.wmods.wppenhacer.jessicawa.core.PresetConfigManager
+import com.wmods.wppenhacer.jessicawa.core.PresetSharingDialog
 import com.wmods.wppenhacer.ui.fragments.base.BaseFragment
 import com.wmods.wppenhacer.utils.FilePicker
 import com.wmods.wppenhacer.utils.RootDiagnostics
@@ -57,6 +60,33 @@ class HomeFragment : BaseFragment() {
     private var _binding: FragmentHomeBinding? = null
     private var hasPlayedEntrance = false
     private val binding get() = _binding!!
+    private var pendingPresetExportJson: String? = null
+
+    private val createPresetDocumentLauncher = registerForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        val json = pendingPresetExportJson
+        pendingPresetExportJson = null
+        if (uri == null || json == null) return@registerForActivityResult
+        val ctx = context ?: return@registerForActivityResult
+        if (PresetSharingDialog.writeUriText(ctx, uri, json)) {
+            val count = runCatching { PresetConfigManager.parseBundle(json).values.size }.getOrDefault(0)
+            Toast.makeText(ctx, getString(R.string.jessicawa_preset_exported, count), Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(ctx, R.string.jessicawa_preset_invalid, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private val openPresetDocumentLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri == null) return@registerForActivityResult
+        val ctx = context ?: return@registerForActivityResult
+        val raw = PresetSharingDialog.readUriText(ctx, uri).orEmpty()
+        PresetSharingDialog.confirmAndApplyRaw(ctx, raw) {
+            App.instance.sendBroadcast(Intent("${BuildConfig.APPLICATION_ID}.MANUAL_RESTART"))
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -118,6 +148,27 @@ class HomeFragment : BaseFragment() {
         binding.importBtn.setOnClickListener { view ->
             animateClick(view)
             importConfigs(requireContext())
+        }
+
+        binding.presetExportBtn.setOnClickListener { view ->
+            animateClick(view)
+            PresetSharingDialog.showExportDialog(requireContext()) { fileName, json ->
+                pendingPresetExportJson = json
+                createPresetDocumentLauncher.launch(fileName)
+            }
+        }
+
+        binding.presetImportBtn.setOnClickListener { view ->
+            animateClick(view)
+            PresetSharingDialog.showImportMethodDialog(
+                context = requireContext(),
+                onPickJsonFileRequested = {
+                    openPresetDocumentLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                },
+                onApplied = {
+                    App.instance.sendBroadcast(Intent("${BuildConfig.APPLICATION_ID}.MANUAL_RESTART"))
+                }
+            )
         }
 
         binding.resetBtn.setOnClickListener { view ->

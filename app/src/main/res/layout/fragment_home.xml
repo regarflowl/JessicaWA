@@ -664,6 +664,61 @@
 
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- JessicaWA Preset Config Sharing Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/preset_sharing_card"
+                    style="@style/CardInfoStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/SectionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/jessicawa_preset_title" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/SectionDescription"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/jessicawa_preset_summary" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/presetImportBtn"
+                                style="@style/ModernButton.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="6dp"
+                                android:layout_weight="1"
+                                android:text="@string/jessicawa_preset_import" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/presetExportBtn"
+                                style="@style/ModernButton"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:text="@string/jessicawa_preset_export" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- Diagnostics Card with Obsidian Pill CTA -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/diag_card"
