@@ -17,6 +17,8 @@ import com.wmods.wppenhacer.App
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.UpdateChecker
+import com.wmods.wppenhacer.jessicawa.diagnostics.CrashGuard
+import com.wmods.wppenhacer.jessicawa.diagnostics.HookHealthRegistry
 import com.wmods.wppenhacer.xposed.core.components.AlertDialogWpp
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.core.components.FStatusWpp
@@ -242,22 +244,31 @@ object FeatureLoader : YukiBaseHooker() {
             Thread(runnable, "WAE-HookInstaller").apply { isDaemon = true }
         }
         val timings = Collections.synchronizedList(ArrayList<String>())
+        val safeMode = mApp?.let { CrashGuard.isSafeModeActive(it) } ?: false
+        HookHealthRegistry.beginSession(versionWpp, safeMode)
         PluginLoadingNotifier.setTotal(FeatureRegistry.features.size)
 
         for (clazz in FeatureRegistry.features) {
             CompletableFuture.runAsync({
                 val startTime = System.currentTimeMillis()
                 var pluginName = clazz.simpleName
+                val group = HookHealthRegistry.inferGroup(clazz.name)
                 try {
+                    if (safeMode && !CrashGuard.isEssentialFeature(clazz.simpleName)) {
+                        HookHealthRegistry.recordFallback(clazz.simpleName, group, "Safe Mode active", 0L)
+                        return@runAsync
+                    }
                     val plugin = clazz
                         .getConstructor(ClassLoader::class.java, SharedPreferences::class.java)
                         .newInstance(loader, pref)
                     pluginName = plugin.getPluginName()
                     loadHooker(plugin)
                     plugin.doHook()
+                    HookHealthRegistry.recordActive(pluginName, group, System.currentTimeMillis() - startTime)
                 } catch (e: Throwable) {
                     YukiLog.log(e)
                     errors.add(LoadError.from(clazz.simpleName, versionWpp, e))
+                    HookHealthRegistry.recordFailed(pluginName, group, e, System.currentTimeMillis() - startTime)
                 } finally {
                     PluginLoadingNotifier.onPluginLoaded(pluginName)
                 }
@@ -268,6 +279,7 @@ object FeatureLoader : YukiBaseHooker() {
 
         executor.shutdown()
         executor.awaitTermination(PLUGIN_LOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        mApp?.let { HookHealthRegistry.syncToManagerAsync(it) }
 
         if (Feature.DEBUG) {
             YukiLog.log(synchronized(timings) { timings.joinToString("\n") })

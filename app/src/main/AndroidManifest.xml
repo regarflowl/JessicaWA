@@ -96,6 +96,11 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".jessicawa.diagnostics.HookHealthActivity"
+            android:theme="@style/AppTheme"
+            android:parentActivityName=".activities.MainActivity" />
+
+        <activity
             android:name=".activities.ForceStartActivity"
             android:excludeFromRecents="true"
             android:exported="true"
@@ -134,6 +139,12 @@
         <provider
             android:name=".provider.PrefsProvider"
             android:authorities="${applicationId}.preferences"
+            android:exported="true"
+            tools:ignore="ExportedContentProvider" />
+
+        <provider
+            android:name=".jessicawa.bridge.JessicaWABridgeProvider"
+            android:authorities="${applicationId}.jessicawa.bridge"
             android:exported="true"
             tools:ignore="ExportedContentProvider" />
 

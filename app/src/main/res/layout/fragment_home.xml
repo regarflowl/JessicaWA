@@ -755,6 +755,14 @@
                             app:icon="@drawable/ic_round_bug_report_24"
                             app:iconGravity="textStart" />
 
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/hookHealthBtn"
+                            style="@style/ModernButton.Outlined"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/jessicawa_hook_health_button" />
+
                     </LinearLayout>
 
                 </com.google.android.material.card.MaterialCardView>

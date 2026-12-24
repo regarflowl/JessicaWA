@@ -33,6 +33,7 @@ import com.wmods.wppenhacer.databinding.DialogDiagnosticsLogBinding
 import com.wmods.wppenhacer.databinding.FragmentHomeBinding
 import com.wmods.wppenhacer.jessicawa.core.PresetConfigManager
 import com.wmods.wppenhacer.jessicawa.core.PresetSharingDialog
+import com.wmods.wppenhacer.jessicawa.diagnostics.HookHealthActivity
 import com.wmods.wppenhacer.ui.fragments.base.BaseFragment
 import com.wmods.wppenhacer.utils.FilePicker
 import com.wmods.wppenhacer.utils.RootDiagnostics
@@ -169,6 +170,11 @@ class HomeFragment : BaseFragment() {
                     App.instance.sendBroadcast(Intent("${BuildConfig.APPLICATION_ID}.MANUAL_RESTART"))
                 }
             )
+        }
+
+        binding.hookHealthBtn.setOnClickListener { view ->
+            animateClick(view)
+            startActivity(Intent(requireContext(), HookHealthActivity::class.java))
         }
 
         binding.resetBtn.setOnClickListener { view ->

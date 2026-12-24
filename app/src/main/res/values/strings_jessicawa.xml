@@ -35,4 +35,17 @@
     <string name="jessicawa_preset_confirm_import_msg">Sections: %1$s\nSettings to apply: %2$d\n\nExisting values for these keys will be updated.</string>
     <string name="jessicawa_preset_applied">Applied %1$d preset settings.</string>
     <string name="jessicawa_preset_invalid">Invalid or unsupported JessicaWA preset format.</string>
+
+    <!-- JessicaWA Diagnostics & Crash Guard -->
+    <string name="jessicawa_hook_health_title">Hook Health Monitor</string>
+    <string name="jessicawa_hook_health_button">Hook Health Monitor</string>
+    <string name="jessicawa_hook_health_version">WhatsApp %1$s</string>
+    <string name="jessicawa_hook_health_counts">%1$d Active  •  %2$d Fallback  •  %3$d Failed</string>
+    <string name="jessicawa_hook_health_no_data">No hook telemetry recorded yet</string>
+    <string name="jessicawa_hook_health_empty">Open WhatsApp once with JessicaWA enabled in LSPosed to populate hook health status.</string>
+    <string name="jessicawa_copy_diagnostics_report">Copy Diagnostics Report</string>
+    <string name="jessicawa_safe_mode_title">Crash Guard Safe Mode Active</string>
+    <string name="jessicawa_safe_mode_desc">3 consecutive crashes were detected within 60 seconds. Non-essential hooks are bypassed until you reset Safe Mode and restart WhatsApp.</string>
+    <string name="jessicawa_safe_mode_reset">Reset Safe Mode</string>
+    <string name="jessicawa_safe_mode_cleared">Safe Mode cleared. Restart WhatsApp to reload all hooks.</string>
 </resources>

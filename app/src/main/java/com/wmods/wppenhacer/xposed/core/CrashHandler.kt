@@ -9,6 +9,7 @@ import android.util.Log
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.activities.CrashReportActivity
+import com.wmods.wppenhacer.jessicawa.diagnostics.CrashGuard
 import com.wmods.wppenhacer.xposed.utils.YukiLog
 
 internal object CrashHandler {
@@ -22,6 +23,7 @@ internal object CrashHandler {
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             try {
                 YukiLog.log(throwable)
+                CrashGuard.onUncaughtCrash(application, throwable)
                 val isMainThread = Looper.getMainLooper().thread == thread
                 if (isMainThread || throwable is Error) {
                     application.startActivity(buildReportIntent(application, whatsAppVersion, throwable))
