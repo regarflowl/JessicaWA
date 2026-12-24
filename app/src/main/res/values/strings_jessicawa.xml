@@ -83,4 +83,18 @@
     <string name="jessicawa_autoreply_pattern_hint">Keyword or regex pattern</string>
     <string name="jessicawa_autoreply_reply_hint">Auto-reply message</string>
     <string name="jessicawa_autoreply_delete_title">Delete auto-reply rule?</string>
+
+    <!-- JessicaWA Plugin Engine -->
+    <string name="jessicawa_plugins_title">JessicaWA Plugin Engine</string>
+    <string name="jessicawa_plugins_btn">Plugin Engine (.jwaplugin)</string>
+    <string name="jessicawa_plugins_desc">Run sandboxed JavaScript extensions with 500ms timeout watchdog, granular permissions, and 3-strike circuit breaker.</string>
+    <string name="jessicawa_plugin_install_local">Install .jwaplugin</string>
+    <string name="jessicawa_plugin_browse_store">Plugin Store</string>
+    <string name="jessicawa_plugin_installed">Installed plugin: %1$s</string>
+    <string name="jessicawa_plugin_install_failed">Failed to install plugin: %1$s</string>
+    <string name="jessicawa_plugin_remove_title">Remove plugin?</string>
+    <string name="jessicawa_plugin_store_title">JessicaWA Plugin Store</string>
+    <string name="jessicawa_plugin_store_fetch">Fetch Registry</string>
+    <string name="jessicawa_plugin_store_empty">No plugins found in registry.</string>
+    <string name="jessicawa_plugin_store_error">Failed to fetch registry: %1$s</string>
 </resources>

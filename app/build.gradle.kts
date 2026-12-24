@@ -208,6 +208,7 @@ dependencies {
     implementation(libs.arscblamer)
     implementation(libs.markwon.core)
     implementation(libs.zxing.core)
+    implementation(libs.rhino)
 }
 
 

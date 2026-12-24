@@ -74,6 +74,7 @@ import com.wmods.wppenhacer.xposed.features.privacy.ViewOnce
 import com.wmods.wppenhacer.xposed.features.providers.ContextMenuActionProvider
 import com.wmods.wppenhacer.xposed.features.providers.MenuStatusProvider
 import com.wmods.wppenhacer.jessicawa.automation.JessicaWaAutomationFeature
+import com.wmods.wppenhacer.jessicawa.plugins.JessicaWaPluginFeature
 
 /** Every feature installed by [FeatureLoader], in load order. */
 internal object FeatureRegistry {
@@ -151,6 +152,7 @@ internal object FeatureRegistry {
         StatusExpirationTime::class.java,
         CaptureDevice::class.java,
         ContextMenuActionProvider::class.java,
-        JessicaWaAutomationFeature::class.java
+        JessicaWaAutomationFeature::class.java,
+        JessicaWaPluginFeature::class.java
     )
 }

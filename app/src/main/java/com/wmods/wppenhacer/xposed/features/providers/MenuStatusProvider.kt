@@ -3,6 +3,7 @@ package com.wmods.wppenhacer.xposed.features.providers
 import android.content.SharedPreferences
 import android.view.Menu
 import android.view.MenuItem
+import com.wmods.wppenhacer.jessicawa.plugins.ThinEventDispatcher
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.components.StatusItemWpp
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
@@ -96,6 +97,14 @@ class MenuStatusProvider(classLoader: ClassLoader, preferences: SharedPreference
                 val listStatus = listStatusField?.get(fragmentInstance) as List<*>
 
                 statusData = StatusData(listStatus, fragmentInstance)
+                runCatching {
+                    val cur = statusData.currentItem
+                    ThinEventDispatcher.onStatusViewed(
+                        cur.senderJid?.phoneNumber.orEmpty(),
+                        cur.isMediaFile,
+                        cur.fMessage?.messageStr.orEmpty()
+                    )
+                }
 
                 for (provider in providers) {
                     val menuItem = provider.addMenu(menu, statusData) ?: continue

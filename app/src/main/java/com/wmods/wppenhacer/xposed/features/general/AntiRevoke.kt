@@ -11,6 +11,7 @@ import android.widget.TextView
 import android.widget.Toast
 import com.highcapable.yukihookapi.hook.param.HookParam
 import com.wmods.wppenhacer.R
+import com.wmods.wppenhacer.jessicawa.plugins.ThinEventDispatcher
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
@@ -219,6 +220,11 @@ class AntiRevoke(loader: ClassLoader, preferences: SharedPreferences) :
                 val deviceJid = fMessage.deviceJid
                 val messageId =
                     ReflectionUtils.getObjectField(fMessage.getObject(), "A01") as String
+                ThinEventDispatcher.onMessageRevoked(
+                    messageKey.remoteJid.phoneNumber.orEmpty(),
+                    messageId,
+                    deviceJid?.toString().orEmpty()
+                )
 
 
                 val shouldIntercept = if (messageKey.remoteJid.isGroup) {

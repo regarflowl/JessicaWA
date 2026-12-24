@@ -35,6 +35,7 @@ import com.wmods.wppenhacer.jessicawa.automation.AutomationActivity
 import com.wmods.wppenhacer.jessicawa.core.PresetConfigManager
 import com.wmods.wppenhacer.jessicawa.core.PresetSharingDialog
 import com.wmods.wppenhacer.jessicawa.diagnostics.HookHealthActivity
+import com.wmods.wppenhacer.jessicawa.plugins.PluginManagerActivity
 import com.wmods.wppenhacer.jessicawa.profiles.PrivacyProfileManager
 import com.wmods.wppenhacer.jessicawa.profiles.PrivacyScheduleDialog
 import com.wmods.wppenhacer.ui.fragments.base.BaseFragment
@@ -183,6 +184,11 @@ class HomeFragment : BaseFragment() {
         binding.automationBtn.setOnClickListener { view ->
             animateClick(view)
             startActivity(Intent(requireContext(), AutomationActivity::class.java))
+        }
+
+        binding.pluginsBtn.setOnClickListener { view ->
+            animateClick(view)
+            startActivity(Intent(requireContext(), PluginManagerActivity::class.java))
         }
 
         fun refreshActiveProfileLabel() {
