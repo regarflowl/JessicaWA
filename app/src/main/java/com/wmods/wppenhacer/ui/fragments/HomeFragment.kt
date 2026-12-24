@@ -34,6 +34,8 @@ import com.wmods.wppenhacer.databinding.FragmentHomeBinding
 import com.wmods.wppenhacer.jessicawa.core.PresetConfigManager
 import com.wmods.wppenhacer.jessicawa.core.PresetSharingDialog
 import com.wmods.wppenhacer.jessicawa.diagnostics.HookHealthActivity
+import com.wmods.wppenhacer.jessicawa.profiles.PrivacyProfileManager
+import com.wmods.wppenhacer.jessicawa.profiles.PrivacyScheduleDialog
 import com.wmods.wppenhacer.ui.fragments.base.BaseFragment
 import com.wmods.wppenhacer.utils.FilePicker
 import com.wmods.wppenhacer.utils.RootDiagnostics
@@ -175,6 +177,30 @@ class HomeFragment : BaseFragment() {
         binding.hookHealthBtn.setOnClickListener { view ->
             animateClick(view)
             startActivity(Intent(requireContext(), HookHealthActivity::class.java))
+        }
+
+        fun refreshActiveProfileLabel() {
+            val active = PrivacyProfileManager.getActiveProfile(requireContext())
+            binding.activeProfileLabel.text = getString(R.string.jessicawa_profiles_active, active.name)
+        }
+        fun applyProfileClick(view: View, profileId: String) {
+            animateClick(view)
+            val applied = PrivacyProfileManager.applyProfile(requireContext(), profileId)
+            refreshActiveProfileLabel()
+            Toast.makeText(
+                requireContext(),
+                getString(R.string.jessicawa_profile_applied, applied.name),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+        refreshActiveProfileLabel()
+        binding.profileNormalBtn.setOnClickListener { applyProfileClick(it, PrivacyProfileManager.NORMAL.id) }
+        binding.profileGhostBtn.setOnClickListener { applyProfileClick(it, PrivacyProfileManager.GHOST_MODE.id) }
+        binding.profileWorkBtn.setOnClickListener { applyProfileClick(it, PrivacyProfileManager.WORK_MODE.id) }
+        binding.profileFocusBtn.setOnClickListener { applyProfileClick(it, PrivacyProfileManager.FOCUS_MODE.id) }
+        binding.profileScheduleBtn.setOnClickListener {
+            animateClick(it)
+            PrivacyScheduleDialog.show(requireContext())
         }
 
         binding.resetBtn.setOnClickListener { view ->

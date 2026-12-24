@@ -48,4 +48,19 @@
     <string name="jessicawa_safe_mode_desc">3 consecutive crashes were detected within 60 seconds. Non-essential hooks are bypassed until you reset Safe Mode and restart WhatsApp.</string>
     <string name="jessicawa_safe_mode_reset">Reset Safe Mode</string>
     <string name="jessicawa_safe_mode_cleared">Safe Mode cleared. Restart WhatsApp to reload all hooks.</string>
+
+    <!-- JessicaWA 1-Tap Privacy Profiles -->
+    <string name="jessicawa_profiles_title">1-Tap Privacy Profiles</string>
+    <string name="jessicawa_profiles_active">Active profile: %1$s</string>
+    <string name="jessicawa_profile_normal">Normal</string>
+    <string name="jessicawa_profile_ghost">Ghost Mode</string>
+    <string name="jessicawa_profile_work">Work Mode</string>
+    <string name="jessicawa_profile_focus">Focus Mode</string>
+    <string name="jessicawa_profile_applied">Switched to %1$s</string>
+    <string name="jessicawa_profile_schedule_btn">Auto-Schedule</string>
+    <string name="jessicawa_profile_schedule_title">Privacy Profile Auto-Schedule</string>
+    <string name="jessicawa_profile_schedule_enable">Enable automatic time window</string>
+    <string name="jessicawa_profile_schedule_window_hint">Start &amp; end time (HH:MM, 24h):</string>
+    <string name="jessicawa_profile_schedule_saved">Privacy profile schedule updated.</string>
+    <string name="jessicawa_tile_label">JessicaWA Profile</string>
 </resources>

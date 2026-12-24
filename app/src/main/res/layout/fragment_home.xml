@@ -664,6 +664,92 @@
 
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- JessicaWA 1-Tap Privacy Profiles Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/privacy_profiles_card"
+                    style="@style/CardInfoStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/SectionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/jessicawa_profiles_title" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/activeProfileLabel"
+                            style="@style/SectionDescription"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/profileNormalBtn"
+                                style="@style/ModernButton.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="6dp"
+                                android:layout_weight="1"
+                                android:text="@string/jessicawa_profile_normal" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/profileGhostBtn"
+                                style="@style/ModernButton.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:text="@string/jessicawa_profile_ghost" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/profileWorkBtn"
+                                style="@style/ModernButton.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="6dp"
+                                android:layout_weight="1"
+                                android:text="@string/jessicawa_profile_work" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/profileFocusBtn"
+                                style="@style/ModernButton.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:text="@string/jessicawa_profile_focus" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/profileScheduleBtn"
+                            style="@style/ModernButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/jessicawa_profile_schedule_btn" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- JessicaWA Preset Config Sharing Card -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/preset_sharing_card"

@@ -119,6 +119,21 @@
             android:exported="true"
             tools:ignore="ExportedService" />
 
+        <service
+            android:name=".jessicawa.profiles.JessicaWAProfileTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_privacy"
+            android:label="@string/jessicawa_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".jessicawa.profiles.PrivacyScheduleReceiver"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
